@@ -1,0 +1,178 @@
+void main() {
+  // 1. Define Variables
+  int myInt = 42;
+  double myDouble = 3.14;
+  String myString = "Hello, Dart!";
+  bool myBool = true;
+  List<int> myList = [1, 2, 3, 4, 5];
+
+  print("Int: $myInt");
+  print("Double: $myDouble");
+  print("String: $myString");
+  print("Bool: $myBool");
+  print("List: $myList");
+
+  // 2. Type Conversion
+  print("\nType Conversions:");
+  print(stringToInt("123"));
+  print(stringToDouble("123.45"));
+  print(intToString(789));
+  print(intToDouble(10));
+
+  // 3. Conversion Function
+  print("\nconvertAndDisplay Function:");
+  convertAndDisplay("456");
+
+  // 4. Control Flow
+
+  // If-Else
+  print("\nIf-Else Checks:");
+  checkNumberSign(-10);
+  checkVotingEligibility(20);
+
+  // Switch Case
+  print("\nDay of the Week:");
+  printDayOfWeek(3);
+
+  // Loops
+  print("\nFor Loop (1 to 10):");
+  forLoop();
+
+  print("\nWhile Loop (10 to 1):");
+  whileLoop();
+
+  print("\nDo-While Loop (1 to 5):");
+  doWhileLoop();
+
+  // 5. Combine Data & Control Flow
+  print("\nIterate List:");
+  List<int> numbers = [3, 7, 12, 45, 101, 200];
+  processList(numbers);
+}
+
+// ---------- Task 2: Type Conversion Functions ----------
+
+int stringToInt(String value) {
+  return int.parse(value);
+}
+
+double stringToDouble(String value) {
+  return double.parse(value);
+}
+
+String intToString(int value) {
+  return value.toString();
+}
+
+double intToDouble(int value) {
+  return value.toDouble();
+}
+
+// ---------- Task 3: convertAndDisplay Function ----------
+
+void convertAndDisplay(String number) {
+  int intVal = int.parse(number);
+  double doubleVal = double.parse(number);
+
+  print("Integer value: $intVal");
+  print("Double value: $doubleVal");
+}
+
+// ---------- Task 4: Control Flow ----------
+
+void checkNumberSign(int number) {
+  if (number > 0) {
+    print("$number is positive");
+  } else if (number < 0) {
+    print("$number is negative");
+  } else {
+    print("Number is zero");
+  }
+}
+
+void checkVotingEligibility(int age) {
+  if (age >= 18) {
+    print("Eligible to vote");
+  } else {
+    print("Not eligible to vote");
+  }
+}
+
+void printDayOfWeek(int day) {
+  switch (day) {
+    case 1:
+      print("Monday");
+      break;
+    case 2:
+      print("Tuesday");
+      break;
+    case 3:
+      print("Wednesday");
+      break;
+    case 4:
+      print("Thursday");
+      break;
+    case 5:
+      print("Friday");
+      break;
+    case 6:
+      print("Saturday");
+      break;
+    case 7:
+      print("Sunday");
+      break;
+    default:
+      print("Invalid day number");
+  }
+}
+
+void forLoop() {
+  for (int i = 1; i <= 10; i++) {
+    print(i);
+  }
+}
+
+void whileLoop() {
+  int i = 10;
+  while (i >= 1) {
+    print(i);
+    i--;
+  }
+}
+
+void doWhileLoop() {
+  int i = 1;
+  do {
+    print(i);
+    i++;
+  } while (i <= 5);
+}
+
+// ---------- Task 5: Combine Data & Control Flow ----------
+
+void processList(List<int> nums) {
+  for (int number in nums) {
+    print("Number: $number");
+
+    // Even or Odd
+    if (number % 2 == 0) {
+      print("-> Even");
+    } else {
+      print("-> Odd");
+    }
+
+    // Categorize with switch
+    switch (number) {
+      case >= 1 && <= 10:
+        print("-> Small");
+        break;
+      case >= 11 && <= 100:
+        print("-> Medium");
+        break;
+      default:
+        print("-> Large");
+    }
+
+    print(""); // Just a line break
+  }
+}
